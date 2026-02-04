@@ -238,6 +238,8 @@ class DevOpsOrchestrator:
         - Ensure the links are clickable Markdown (e.g., `[Link Text](URL)`).
         Example of Correct Output:
         1. [#3393] MCP server crashes on startup ([View Issue](https://github.com/adenhq/hive/issues/3393)) - The server crashes...
+
+        Ensure that the final output is strictly in markdown format.
         """
 
         tool_data_str = json.dumps(results, default=str)
