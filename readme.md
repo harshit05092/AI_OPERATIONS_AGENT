@@ -48,10 +48,12 @@ This system uses **LangGraph** to orchestrate a stateful workflow between three 
 
 ### 5. --- REQUIRED ---
 Get your free key at: https://console.groq.com/keys
+Get the github token from your github account settings
 
 Add your key to the .env file
 
-    GROQ_API_KEY=gsk_your_key_here_xxxxxxxxxxxxx
+    GROQ_API_KEY="gsk_your_key_here_xxxxxxxxxxxxx"
+    GITHUB_TOKEN="github_patxxxxxxxxxxxxxxxxx"
 
 ### Step 1: Start the Backend API
 
