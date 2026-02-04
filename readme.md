@@ -1,6 +1,6 @@
 # 🤖 Github contribution Agent (Autonomous SRE)
 
-An intelligent, multi-agent system designed to act as an autonomous Site Reliability Engineer (SRE). It uses a Planner-Executor-Verifier architecture to audit GitHub repositories, check system status, and identify critical security vulnerabilities or bugs without human intervention.
+An intelligent, multi-agent system designed to act as an autonomous github contribution agent. It uses a Planner-Executor-Verifier architecture to audit GitHub repositories, check system status, and identify critical security vulnerabilities or bugs without human intervention.
 
 ## 🏗️ Architecture
 
@@ -29,25 +29,61 @@ This system uses **LangGraph** to orchestrate a stateful workflow between three 
 *   A Groq API Key (for the free Llama 3.3 model).
 
 ### 2. Clone & Install
-git clone https://github.com/yourusername/ai-ops-agent.git
-cd ai-ops-agent
 
-# Install dependencies using uv (fastest)
-uv pip install -r requirements.txt
+    Bash
 
-# OR using standard pip
-pip install -r requirements.txt
+    git clone https://github.com/harshit05092/AI_OPERATIONS_AGENT.git
 
-# --- REQUIRED ---
-# Get your free key at: https://console.groq.com/keys
-GROQ_API_KEY=gsk_your_key_here_xxxxxxxxxxxxx
+### 3. cd into the directory
 
-Step 1: Start the Backend API
-Open your first terminal window and run:
+    cd AI_OPERATIONS_AGENT
 
-Bash
-uv run python main.py
-You should see: INFO: Uvicorn running on http://0.0.0.0:8000
+### 4. Install dependencies using uv (fastest)
+
+    uv pip install -r requirements.txt
+
+### OR using standard pip
+
+    pip install -r requirements.txt
+
+### 5. --- REQUIRED ---
+Get your free key at: https://console.groq.com/keys
+
+Add your key to the .env file
+
+    GROQ_API_KEY=gsk_your_key_here_xxxxxxxxxxxxx
+
+### Step 1: Start the Backend API
+
+    Bash    
+
+    uvicorn main:app --reload
+
+You should see: 
+
+    INFO: Uvicorn running on http://0.0.0.0:8000
 
 Swagger Docs available at: http://localhost:8000/docs
+
+# 🔌 Integrated APIs
+* **GitHub REST API:** Used for fetching commits, issues, and file contents (api.github.com).
+* **GitHub Community Profile API:** Used for security policy and license auditing.
+* **GitHub Status API:** Used to check if GitHub itself is online (githubstatus.com).
+* **Groq API:** Used for the reasoning engine (Llama 3.3).
+
+
+# ⚠️ Limitations & Trade-offs
+* **Rate Limits:** The GitHub API has a limit of 5,000 requests/hour for authenticated users. Scanning very large repos with 1000+ issues might hit this limit.
+* **Context Window:** The agent retrieves the top 20-50 critical issues. If a repo has 500 critical bugs, the LLM context window might truncate the list.
+* **ReadOnly:** This agent is currently Read-Only. It can diagnose issues but cannot auto-fix code or close issues (safety design choice).
+
+### Example queries 
+
+#### 1. Check system status and analyze adenhq/hive
+#### 2. Scan scikit-learn/scikit-learn for critical issues and summarize them.
+#### 3. Is the repository jquery/jquery still active?
+#### 4. Check the security policy for the repo a-repo-that-does-not-exist-123
+
+
+
 
