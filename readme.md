@@ -20,6 +20,7 @@ This system uses **LangGraph** to orchestrate a stateful workflow between three 
 *   **LLM Engine:** Groq (Llama-3.3-70b)
 *   **Backend:** FastAPI
 *   **Frontend:** Streamlit
+*   **Deployment:** Render
 *   **Concurrency:** Python `ThreadPoolExecutor` for parallel tool execution
 
 ---
