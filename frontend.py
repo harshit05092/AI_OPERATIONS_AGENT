@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 
 # --- CONFIGURATION ---
-BACKEND_URL = "https://ai-operations-agent.onrender.com/api/analyze" 
+BACKEND_URL = "https://ai-operations-agent-1.onrender.com/api/analyze" 
 
 # --- PAGE SETUP ---
 st.set_page_config(page_title="Terminal UI", layout="wide")
